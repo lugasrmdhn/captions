@@ -10,6 +10,14 @@ description: Make word-synced captions for a short as a SEPARATE green-screen cl
 The user edits captions further in After Effects, so captions are NEVER burned into the film. Deliver a separate
 clip on pure green (#00FF00), same size, fps and frame count as the film, which they key with Keylight.
 
+## House adaptation — how lugas works
+
+- Prerequisite: this repo ships no `scripts/` folder. `scripts/captions.py` and `scripts/words_from_voice.py` must exist in the working project; if they are missing, stop and tell lugas instead of improvising a replacement renderer.
+- Word timings come from faster-whisper: on this VM use `~/workspace/whisper-venv` and feed audio as numpy arrays via the `wave` module — `soundfile` is not installed in that venv.
+- The printed safe-zone check is not verification. Pull the widest captions into a sheet, look at them yourself, and only then send the preview. Never deliver with a safe-zone WARNING.
+- Anything lugas has to listen to or judge is delivered as an mp4 (the preview clip), never as an audio-only file.
+- For the three channels, the burned-in subtitle standard in the channel PATEN files wins over everything in this skill (see the ruling above); this green-screen workflow is for AE/toon projects.
+
 ## Look (agreed 2026-11-11, from the user's "LOCKED" reference frame)
 - Position: centred horizontally; the middle of the capitals at **71.5 % of the frame height** (under the
   character's chest). The middle of the capitals is the anchor, so a comma or a Q never moves a caption.
